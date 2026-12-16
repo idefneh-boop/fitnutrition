@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitNutrition Manager</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: Arial, sans-serif;
+  background: #fff0f5;
+  margin: 0;
+  padding: 20px;
+  color: #333;
+}
+.container {
+  max-width: 500px;
+  margin: auto;
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+}
+h1 { color: #d63384; text-align: center; }
+p { text-align: center; color: #777; }
+label { display: block; margin-top: 15px; font-weight: bold; }
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  margin-top: 7px;
+  border: 1px solid #ddd;
+  border-radius: 9px;
+  font-size: 16px;
+}
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 22px;
+  background: #d63384;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 17px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>FitNutrition Manager</h1>
+<p>Fit Fight Center – Joumana</p>
+
+<form id="form">
+<label>Nom et prénom</label>
+<input name="nom" required>
+
+<label>Âge</label>
+<input type="number" name="age" required>
+
+<label>Numéro WhatsApp</label>
+<input type="tel" name="telephone" required>
+
+<label>Poids (kg)</label>
+<input type="number" name="poids" step="0.1" required>
+
+<label>Taille (cm)</label>
+<input type="number" name="taille" required>
+
+<label>Objectif</label>
+<select name="objectif" required>
+<option value="">Choisir</option>
+<option>Prise de masse</option>
+<option>Perte de poids</option>
+<option>Maintien</option>
+<option>Recomposition corporelle</option>
+</select>
+
+<label>Nombre de séances par semaine</label>
+<select name="seances">
+<option>1 à 2</option>
+<option>3 à 4</option>
+<option>5 ou plus</option>
+</select>
+
+<label>Allergies ou remarques</label>
+<textarea name="remarques" rows="4"></textarea>
+
+<button type="submit">Envoyer mes réponses</button>
+</form>
+<p id="message"></p>
+</div>
+
+<script>
+document.getElementById("form").addEventListener("submit", function(e) {
+  e.preventDefault();
+  document.getElementById("message").textContent =
+    "Formulaire prêt ! La connexion à l'enregistrement sera ajoutée à l'étape suivante.";
+});
+</script>
+</body>
+</html>
